@@ -1,0 +1,8 @@
+Research Area,Description
+Dataset,Wisconsin Diagnostic Breast Cancer
+Classification Task,Binary classification: Benign vs Malignant
+Selected Models,"Logistic Regression, SVM, HistGradientBoosting"
+Optimization Method,RandomizedSearchCV
+Cross-Validation,Stratified 5-Fold Cross-Validation
+Explainability,Global and Local Interpretability
+SHAP Method,SHAP PermutationExplainer

@@ -1,0 +1,4 @@
+Model,Actual Diagnosis,Malignant Probability,Predicted Diagnosis
+Logistic Regression,Malignant,0.9891402306175118,Malignant
+SVM,Malignant,0.9848249223210022,Malignant
+HistGradientBoosting,Malignant,0.9999859888960451,Malignant

@@ -1,0 +1,82 @@
+
+import joblib
+import json
+
+from pathlib import Path
+
+import pandas as pd
+
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+MODEL_DIR = BASE_DIR / "models"
+
+
+MODEL_FILES = {
+    "Logistic Regression": "logistic_regression.pkl",
+    "SVM": "svm_model.pkl",
+    "HistGradientBoosting": "hist_gradient_boosting.pkl"
+}
+
+
+def load_metadata():
+
+    metadata_path = MODEL_DIR / "model_metadata.json"
+
+    with open(metadata_path, "r") as file:
+        return json.load(file)
+
+
+def load_models():
+
+    loaded_models = {}
+
+    for model_name, filename in MODEL_FILES.items():
+
+        model_file = MODEL_DIR / filename
+
+        if not model_file.exists():
+            raise FileNotFoundError(
+                f"Model file not found: {model_file}"
+            )
+
+        loaded_models[model_name] = joblib.load(model_file)
+
+    return loaded_models
+
+
+def predict_all_models(input_data, models, metadata):
+
+    feature_names = metadata["feature_names"]
+
+    input_df = pd.DataFrame(
+        [input_data],
+        columns=feature_names
+    )
+
+    results = []
+
+    for model_name, model in models.items():
+
+        probabilities = model.predict_proba(input_df)[0]
+
+        malignant_probability = float(probabilities[1])
+
+        threshold = metadata["prediction_thresholds"].get(
+            model_name, 0.50
+        )
+
+        prediction = int(
+            malignant_probability >= threshold
+        )
+
+        results.append({
+            "Model": model_name,
+            "Prediction": (
+                "Malignant" if prediction == 1 else "Benign"
+            ),
+            "Benign Probability": float(probabilities[0]),
+            "Malignant Probability": malignant_probability,
+            "Threshold": threshold
+        })
+
+    return pd.DataFrame(results)

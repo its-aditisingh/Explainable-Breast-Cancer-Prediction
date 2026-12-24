@@ -1,0 +1,7 @@
+Metric,Score
+Accuracy,0.9824561403508771
+Precision,1.0
+Recall (Sensitivity),0.9523809523809523
+Specificity,1.0
+F1-Score,0.975609756097561
+ROC-AUC,0.996031746031746

@@ -1,0 +1,4 @@
+Model,Best CV ROC-AUC,Best Parameters
+Logistic Regression,0.9957688338493291,"{'classifier__solver': 'lbfgs', 'classifier__class_weight': None, 'classifier__C': 1}"
+SVM,0.9958720330237358,"{'classifier__gamma': 0.001, 'classifier__class_weight': 'balanced', 'classifier__C': 100}"
+HistGradientBoosting,0.9946336429308567,"{'classifier__max_leaf_nodes': 31, 'classifier__max_iter': 400, 'classifier__learning_rate': 0.05, 'classifier__l2_regularization': 0.1}"
