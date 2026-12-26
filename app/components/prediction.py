@@ -26,12 +26,11 @@ def load_metadata():
         return json.load(file)
 
 
-def load_models():
 
+def load_models():
     loaded_models = {}
 
     for model_name, filename in MODEL_FILES.items():
-
         model_file = MODEL_DIR / filename
 
         if not model_file.exists():
@@ -39,9 +38,20 @@ def load_models():
                 f"Model file not found: {model_file}"
             )
 
-        loaded_models[model_name] = joblib.load(model_file)
+        try:
+            print(f"Loading model: {model_name}")
+            loaded_models[model_name] = joblib.load(model_file)
+            print(f"Successfully loaded: {model_name}")
+
+        except Exception as e:
+            raise RuntimeError(
+                f"FAILED MODEL: {model_name}\n"
+                f"FILE: {filename}\n"
+                f"ERROR: {type(e).__name__}: {e}"
+            ) from e
 
     return loaded_models
+
 
 
 def predict_all_models(input_data, models, metadata):
