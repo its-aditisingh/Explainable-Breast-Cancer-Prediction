@@ -6,7 +6,19 @@ from pathlib import Path
 
 import pandas as pd
 
+import sys
+import sklearn
+import joblib
+import numpy
+import scipy
 
+print("\n========== DEPLOYMENT ENVIRONMENT ==========")
+print("Python:", sys.version)
+print("Scikit-learn:", sklearn.__version__)
+print("Joblib:", joblib.__version__)
+print("NumPy:", numpy.__version__)
+print("SciPy:", scipy.__version__)
+print("============================================\n")
 BASE_DIR = Path(__file__).resolve().parents[2]
 MODEL_DIR = BASE_DIR / "models"
 
